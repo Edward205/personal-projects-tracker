@@ -29,6 +29,14 @@ export function validateProject(body, { partial = false } = {}) {
             data.status = p;
         }
     }
+    if (!partial || body.category_id !== undefined) {
+        const c = body.category_id ?? null;
+        if (c !== null && (!Number.isInteger(c) || c <= 0)) {
+            erori.push("category_id must be a valid id or null");
+        } else {
+            data.category_id = c;
+        }
+    }
 
     if (body.status === undefined) {
         if (!STATUSES.includes(p)) {
